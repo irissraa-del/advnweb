@@ -80,17 +80,14 @@
     preview.value=message;document.getElementById('email-fallback').href=`mailto:israa@advndigital.com?subject=${encodeURIComponent('New project enquiry — ADVN Digital')}&body=${encodeURIComponent(`${message}\n\nReply to: ${email}`)}`;
     resultPanel.hidden=false;status.textContent='Sending your message…';submit.disabled=true;
     try{
-      const response=await fetch(form.action.replace('https://formsubmit.co/','https://formsubmit.co/ajax/'),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name,email,_replyto:email,service:services.length?services.join(', '):'General enquiry',message,_subject:'New project enquiry — ADVN Digital',_template:'table',_honey:''})});
-      const responseData=await response.json();
-      if(!response.ok||responseData.success===false||String(responseData.success).toLowerCase()==='false')throw new Error(responseData.message||'FormSubmit could not accept the message.');
-      status.textContent='Your enquiry was submitted. If this is the first submission, check israa@advndigital.com for FormSubmit’s activation email.';
+      const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name,email,idea,service:services,_honey:data.get('_honey')||''})});
+      const result=await response.json();
+      if(!response.ok||!result.ok)throw new Error('Delivery unavailable');
+      status.textContent='Thank you. Your enquiry has been sent to ADVN Digital.';
       form.reset();
-    }catch(error){
-      console.warn('FormSubmit submission failed:',error);
-      status.textContent=/activation/i.test(String(error?.message||''))
-        ? 'FormSubmit sent an activation link to israa@advndigital.com. Click that link before enquiries can be delivered; this test message has not been sent.'
-        : 'We couldn’t submit your enquiry. Your message is ready below; copy it or use “Email ADVN” to send it from your email app.';
-    }finally{submit.disabled=false;document.getElementById('brief-preview').focus();window.ScrollTrigger?.refresh();}
+    }catch{
+      status.textContent='We couldn’t send your enquiry. Your message is ready below; copy it or use “Email ADVN” to send it from your email app.';
+    }finally{submit.disabled=false;status.focus();window.ScrollTrigger?.refresh();}
   });
   document.getElementById('copy-brief').addEventListener('click',async()=>{
     const text=document.getElementById('brief-preview');const status=document.getElementById('brief-status');
