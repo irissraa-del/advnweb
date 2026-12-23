@@ -29,7 +29,7 @@ module.exports = async function contact(req, res) {
       method: 'POST',
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from: 'ADVN Digital <israa@advndigital.com>',
+        from: 'ADVN Digital <onboarding@resend.dev>',
         to: ['israa@advndigital.com'],
         reply_to: email,
         subject: 'New project enquiry — ADVN Digital',
@@ -37,9 +37,14 @@ module.exports = async function contact(req, res) {
       }),
       signal: AbortSignal.timeout(10000)
     });
-    if (!response.ok) return res.status(502).json({ error: 'Email delivery is temporarily unavailable.' });
+    if (!response.ok) {
+      const error = await response.json().catch(() => null);
+      console.error('Resend rejected the enquiry', { status: response.status, code: error?.name });
+      return res.status(502).json({ error: 'Email delivery is temporarily unavailable.' });
+    }
     return res.status(200).json({ ok: true });
-  } catch {
+  } catch (error) {
+    console.error('Could not reach Resend', { type: error?.name });
     return res.status(502).json({ error: 'Email delivery is temporarily unavailable.' });
   }
 };
