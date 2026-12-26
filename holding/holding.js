@@ -1,3 +1,23 @@
+const flower = document.querySelector('.hero-flower');
+const bloom = flower.querySelector('video');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function updateBloom() {
+  if (reducedMotion.matches) {
+    bloom.pause();
+    flower.classList.remove('has-bloom');
+  } else if (bloom.ended) {
+    flower.classList.add('has-bloom');
+  } else {
+    bloom.play().catch(() => flower.classList.remove('has-bloom'));
+  }
+}
+
+bloom.addEventListener('playing', () => flower.classList.toggle('has-bloom', !reducedMotion.matches));
+bloom.addEventListener('error', () => flower.classList.remove('has-bloom'));
+reducedMotion.addEventListener('change', updateBloom);
+updateBloom();
+
 const trigger = document.getElementById('start-project');
 const dialog = document.getElementById('project-dialog');
 const form = document.getElementById('project-form');

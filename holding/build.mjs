@@ -11,6 +11,7 @@ const sharedFiles = [
   'assets/fonts/hanken-grotesk-latin.woff2',
   'assets/fonts/OFL.txt',
   'assets/hero/flower-poster-transparent.webp',
+  'assets/hero/flower-transparent.webm',
   'favicon.svg',
   'robots.txt'
 ];
