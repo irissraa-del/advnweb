@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100b1c">
+  <meta name="description" content="ADVN Digital is working on its new website. Get in touch to start a project.">
+  <link rel="canonical" href="https://www.advndigital.com/">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/holding.css">
+  <script defer src="/holding.js"></script>
+  <title>ADVN Digital — On the edge of creativity</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="ADVN Digital home">
+      <img src="/assets/advn-digital-logo.svg" alt="ADVN Digital" width="150" height="36">
+    </a>
+    <a class="project-button" id="start-project" href="mailto:israa@advndigital.com?subject=New%20project%20enquiry">
+      Start a project <span aria-hidden="true">↗</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">ADVN DIGITAL / EST. 2020</p>
+      <img class="hero-flower" src="/assets/hero/flower-poster-transparent.webp" alt="" width="560" height="752" fetchpriority="high">
+      <div class="hero-copy">
+        <h1 id="hero-title">Ideas live on<br><span>the edge.</span></h1>
+        <p class="hero-note">...and we are on it. see you soon!</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-title">
+    <div class="dialog-heading">
+      <h2 id="project-title">Start a project</h2>
+      <form method="dialog"><button class="close-dialog" type="submit" aria-label="Close enquiry form">×</button></form>
+    </div>
+    <form class="project-form" id="project-form" method="post" action="/api/contact">
+      <label>Your name or brand<input name="name" autocomplete="name" maxlength="120" required></label>
+      <label>Your email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+      <label>Tell us about your project<textarea name="idea" maxlength="2000" rows="4" required></textarea></label>
+      <input name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+      <button class="project-button" type="submit">Send enquiry</button>
+    </form>
+    <p class="form-status" id="form-status" role="status" tabindex="-1" hidden></p>
+    <a class="email-link" id="email-project" href="mailto:israa@advndigital.com?subject=New%20project%20enquiry">Email ADVN directly</a>
+  </dialog>
+</body>
+</html>

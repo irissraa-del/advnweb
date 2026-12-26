@@ -1,5 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "outputDirectory": "dist"
+  "buildCommand": "node holding/build.mjs",
+  "outputDirectory": "holding-dist",
+  "redirects": [
+    { "source": "/:page(about|services|order-now)", "destination": "/", "permanent": false },
+    { "source": "/:page(about|services|order-now).html", "destination": "/", "permanent": false }
+  ]
 }

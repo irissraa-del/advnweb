@@ -17,6 +17,24 @@ python3 -m http.server 4178 --bind 127.0.0.1 --directory dist
 Open http://localhost:4178. Stop with Control-C. Python 3 is required; no build
 step, npm installation or API key is needed for the existing website.
 
+## Temporary holding page
+
+Vercel's configuration builds the holding page into `holding-dist/`. The full
+website remains in `dist/` for local editing. To preview the holding page,
+run these commands from the repository:
+
+```sh
+node holding/build.mjs
+python3 -m http.server 4180 --bind 127.0.0.1 --directory holding-dist
+```
+
+Open http://localhost:4180/. The project enquiry form uses the existing
+Vercel contact function when hosted and offers an email link in local preview.
+
+When the full site is ready to release, restore Vercel's output directory to
+`dist` and remove the holding page build command and temporary redirects in
+`vercel.json`. Studio Builder's website export uses the full site configuration.
+
 ## Message to your sister’s Codex
 
 > Open this ADVN Digital project and read START-HERE.md and AGENTS.md. Run it

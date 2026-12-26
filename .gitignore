@@ -5,3 +5,4 @@ tmp/
 
 .firebase/
 firebase-debug*.log
+/holding-dist/
