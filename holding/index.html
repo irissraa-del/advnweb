@@ -8,8 +8,8 @@
   <link rel="canonical" href="https://www.advndigital.com/">
   <link rel="icon" href="/favicon.svg">
   <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/holding.css">
-  <script defer src="/holding.js"></script>
+  <link rel="stylesheet" href="/holding.css?rev=flower-alpha">
+  <script defer src="/holding.js?rev=flower-alpha"></script>
   <title>ADVN Digital — On the edge of creativity</title>
 </head>
 <body>
@@ -30,10 +30,8 @@
         <p class="hero-note">...and we are on it. see you soon!</p>
       </div>
       <div class="hero-flower" aria-hidden="true">
-        <img src="/assets/hero/flower-poster-transparent.webp" alt="" width="560" height="752" fetchpriority="high">
-        <video muted playsinline preload="none" disablepictureinpicture>
-          <source src="/assets/hero/flower-transparent.webm" type="video/webm">
-        </video>
+        <img class="flower-poster" src="/assets/hero/flower-poster-transparent.webp" alt="" width="560" height="752" fetchpriority="high">
+        <img class="flower-bloom" data-src="/flower-bloom.webp" alt="" width="480" height="644" hidden>
       </div>
     </section>
   </main>

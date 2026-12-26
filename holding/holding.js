@@ -1,20 +1,22 @@
-const flower = document.querySelector('.hero-flower');
-const bloom = flower.querySelector('video');
+const poster = document.querySelector('.flower-poster');
+const bloom = document.querySelector('.flower-bloom');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function updateBloom() {
   if (reducedMotion.matches) {
-    bloom.pause();
-    flower.classList.remove('has-bloom');
-  } else if (bloom.ended) {
-    flower.classList.add('has-bloom');
+    bloom.hidden = true;
+    poster.hidden = false;
+    bloom.removeAttribute('src');
   } else {
-    bloom.play().catch(() => flower.classList.remove('has-bloom'));
+    bloom.src = bloom.dataset.src;
   }
 }
 
-bloom.addEventListener('playing', () => flower.classList.toggle('has-bloom', !reducedMotion.matches));
-bloom.addEventListener('error', () => flower.classList.remove('has-bloom'));
+bloom.addEventListener('load', () => {
+  if (reducedMotion.matches) return;
+  bloom.hidden = false;
+  poster.hidden = true;
+});
 reducedMotion.addEventListener('change', updateBloom);
 updateBloom();
 

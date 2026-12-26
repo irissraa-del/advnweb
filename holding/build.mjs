@@ -5,13 +5,12 @@ import { fileURLToPath } from 'node:url';
 const source = dirname(fileURLToPath(import.meta.url));
 const project = resolve(source, '..');
 const output = join(project, 'holding-dist');
-const siteFiles = ['index.html', 'holding.css', 'holding.js', 'sitemap.xml', 'llms.txt'];
+const siteFiles = ['index.html', 'holding.css', 'holding.js', 'flower-bloom.webp', 'sitemap.xml', 'llms.txt'];
 const sharedFiles = [
   'assets/advn-digital-logo.svg',
   'assets/fonts/hanken-grotesk-latin.woff2',
   'assets/fonts/OFL.txt',
   'assets/hero/flower-poster-transparent.webp',
-  'assets/hero/flower-transparent.webm',
   'favicon.svg',
   'robots.txt'
 ];
